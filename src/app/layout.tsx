@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { sfPro } from "./fonts";
+import { Providers } from "./providers";
 
 import "./globals.css";
 
@@ -15,11 +16,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${sfPro.className} antialiased`}
       >
-        {children}
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
